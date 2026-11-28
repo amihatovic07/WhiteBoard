@@ -5,43 +5,65 @@ The entry point and startup space for the web app
 """
 from flask import Flask, render_template
 from api.api_parent import api_bp
+from database import db, init_database
+from sqlalchemy import text
 
+# formed the Flask app instance
 app = Flask(__name__)
+
+# initialized the database
+init_database(app)
+
+# registered the API routes blueprint
 app.register_blueprint(api_bp)
 
 
-# navigation endpoints 
+# registrated the command for database check
+@app.cli.command("check-db")
+def check_db():
+    result = db.session.execute(
+        text("SELECT user_status_count()")
+    ).scalar_one()
 
+    print("MySQL user counts:", result)
+
+# navigation endpoints 
 @app.route("/")
 @app.route("/home")
 def home():
     return render_template("home.html")
 
+# navigation endpoints for profile
 @app.route("/profile")
 def profile():
     user = {"name": "John Doe"}
     return render_template("profile.html", user=user)
 
+# navigation endpoints for notes
 @app.route("/notes")
 def notes():
     return render_template("notes.html")
 
+# navigation endpoints for clock
 @app.route("/clock")
 def clock():
     return render_template("clock.html")
 
+# navigation endpoints for whiteboard
 @app.route("/whiteboard")
 def whiteboard():
     return render_template("whiteboard.html")
 
+# navigation endpoints for projects
 @app.route("/projects")
 def projects():
     return render_template("projects.html")
 
+# navigation endpoints for forum
 @app.route("/forum")
 def forum():
     return render_template("forum.html")
 
-
+# forming conditional statement to run the app only if this file is executed directly
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0', port=5000)
