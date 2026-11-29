@@ -13,7 +13,7 @@
     --coin: #ffd166;
     --outline: #0e1033;
     /*dark theme bg image*/
-    --bg-image: url("/static/Images/Pixelated 8-Bit Background.jpg");
+    --bg-image: url("/static/Images/darkThemeBgNew.png");
     /*non-color variables*/
     /*Fonts*/
     --font-pixel: "Press Start 2P", monospace;
@@ -52,7 +52,7 @@
     --coin: #e0a100;
     --outline: #1d1b3a; 
     /*light theme bg image*/
-    --bg-image: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 55%, #ffffff 100%);
+    --bg-image: url("/static/Images/lightThemeBg.png");
 
 }
 
