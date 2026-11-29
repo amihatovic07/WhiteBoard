@@ -69,6 +69,6 @@ def projects():
 def forum():
     return render_template("forum.html")
 
-# forming conditional statement to run the app only if this file is executed directly
+# Run the Flask app locally
 if __name__ == "__main__":
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=True, host="127.0.0.1", port=5000)
