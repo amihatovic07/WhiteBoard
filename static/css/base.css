@@ -1,0 +1,73 @@
+/* we must follow css accessibility styling guide
+Accessibility target: WCAG 2.2 AA
+   - text contrast at least 4.5:1 (check with the WebAIM contrast checker)
+   - every focusable element shows a visible focus ring
+   - animations respect prefers-reduced-motion
+   - sizes in rem so text scales when users zoom
+
+   for the most part be sure to always ask yourself:
+   Is the color contrast good?
+   does the text scale with screen size? (preferably using rem)
+   is there any disability thats affected by this?
+*/
+
+*, *::before, *::after { 
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--text);
+    background-color: var(--bg);
+    line-height: 1.6;
+}
+
+/* elements that dont inherit fonts by default*/
+button, input, select, textarea {
+    font: inherit;
+}
+
+/* global for heading1-3 */
+h1, h2, h3 {
+    font-family: var(--font-pixel);
+    line-height: 1.3;
+}
+/* different clamp sizes */
+h1 {
+    font-size: var(--fs-h1);
+}
+h2 {
+    font-size: var(--fs-h2);
+}
+h3 {
+    font-size: var(--fs-h3);
+}
+
+/*links */
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--primary);
+}
+/* for keyboard only (tab) */
+:focus-visible {
+    outline: 3px dashed var(--coin);
+    outline-offset: 3px;
+}
+
+/* images and reduced motion */
+img {
+    max-width: 100%;
+    height: auto;
+}
+/* for users with reduced motion on */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
