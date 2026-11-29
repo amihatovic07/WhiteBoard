@@ -84,7 +84,7 @@ nav.navbar a.active {
   font-size: 18px;
 
   background-color: var(--primary);
-  color: var(--outline);
+  color: var(--on-primary);
   text-decoration: none;
 
   border: none;
@@ -151,7 +151,7 @@ footer a {
   /* DO NOT SET WHITEBOARD HEIGHT AND WIDTH HERE 
      ONLY SET HEIGHT AND WIDTH IN WHITEBOARD.JS
   */
-    border: var(--primary);
+    border: 4px solid var(--primary);
     image-rendering: pixelated;
     cursor: url(./Images/pen.png) 8 8, crosshair !important;
     background-color: white;

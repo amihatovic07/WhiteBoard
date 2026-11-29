@@ -7,6 +7,7 @@
     --text: #f4f1ff;
     --text-muted: #b9b3e6;
     --primary: #5ef2a0;
+    --on-primary: #0e1033;
     --accent: #9b8cf0;
     --pop: #ff7aa8;
     --coin: #ffd166;
@@ -45,6 +46,7 @@
     --text: #1d1b3a;
     --text-muted: #5b567e;
     --primary: #0f7a47;
+    --on-primary: #ffffff;
     --accent: #6c5ce7;
     --pop: #e84a7f;
     --coin: #e0a100;
