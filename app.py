@@ -18,9 +18,14 @@ init_database(app)
 app.register_blueprint(api_bp)
 
 
-# registrated the command for database check
+# CLI command for checking the MySQL connection
 @app.cli.command("check-db")
 def check_db():
+    # Skip database queries when MySQL is not configured
+    if not app.config.get("DATABASE_ENABLED", False):
+        print("MySQL database is not configured.")
+        return
+
     result = db.session.execute(
         text("SELECT user_status_count()")
     ).scalar_one()
@@ -64,6 +69,6 @@ def projects():
 def forum():
     return render_template("forum.html")
 
-# forming conditional statement to run the app only if this file is executed directly
+# Run the Flask app locally
 if __name__ == "__main__":
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    app.run(debug=True, host="0.0.0.0", port=5000)
