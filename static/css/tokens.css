@@ -1,0 +1,59 @@
+:root {
+    /* dark theme colors */
+    --bg: #1d2366;
+    --surface: #262c7a;
+    --surface-2: #323994;
+    --text: #f4f1ff;
+    --text-muted: #b9b3e6;
+    --primary: #5ef2a0;
+    --accent: #9b8cf0;
+    --pop: #ff7aa8;
+    --coin: #ffd166;
+    --outline: #0e1033;
+
+    /*non-color variables*/
+    /*Fonts*/
+    --font-pixel: "Press Start 2P", monospace;
+    --font-body: "Nunito", system-ui, sans-serif;
+    /*spacing*/
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    /*shapes*/
+    --border: 3px solid var(--outline);
+    --shadow: 4px 4px 0 var(--outline);
+
+}
+
+:root[data-theme="light"] {
+    /* light theme colors */
+    --bg: #bfe3ff;
+    --surface: #fffaf0;
+    --surface-2: #f1ead8;
+    --text: #1d1b3a;
+    --text-muted: #5b567e;
+    --primary: #159b5c;
+    --accent: #6c5ce7;
+    --pop: #e84a7f;
+    --coin: #e0a100;
+    --outline: #1d1b3a;  
+}
+
+/* **Colour tokens (dark = default):**
+| Token | Dark (night) | Light (day) | Used for |
+|---|---|---|---|
+| `--bg` | `#1d2366` (taken from the background image's sky) | `#bfe3ff` sky blue | page background |
+| `--surface` | `#262c7a` | `#fffaf0` cream | cards, panels |
+| `--surface-2` | `#323994` | `#f1ead8` | inputs, nested panels |
+| `--text` | `#f4f1ff` | `#1d1b3a` | body text |
+| `--text-muted` | `#b9b3e6` | `#5b567e` | captions |
+| `--primary` | `#5ef2a0` mint (a toned-down version of today's neon green) | `#159b5c` | main buttons, active nav |
+| `--accent` | `#9b8cf0` cloud purple | `#6c5ce7` | links, highlights |
+| `--pop` | `#ff7aa8` pink | `#e84a7f` | errors, "danger", fun badges |
+| `--coin` | `#ffd166` yellow | `#e0a100` | success toasts, stars |
+| `--outline` | `#0e1033` | `#1d1b3a` | chunky pixel borders and shadows | */
