@@ -3,15 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="icon" type="image/x-icon" href="./../static/Images/Favcon.jpg"/>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='Images/Favcon.jpg') }}"/>
     <title>WhiteBoard</title>
-    <link rel="stylesheet" href="../static/style.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    {% block styles %} {% endblock styles %}
     {% block scripts %}{% endblock scripts %} 
   </head>
 
   <body>
     <header>
-      <img src="../static/Images/Favcon.jpg" alt="logo" class="logopic" />
+      <img src="{{ url_for('static', filename='Images/Favcon.jpg')}}" alt="logo" class="logopic" />
       <a href="https://discord.gg/VsmHt6cH6" class="community-logo" target="_blank" rel="noopener noreferrer"><h2 class="lordreText">L'Ordre's Hub</h2></a>
 
       <nav class="navbar">
@@ -44,19 +45,19 @@
 
     <footer>
       <h2 class="Authors">Authors:</h2>
-      <img src="../static/Images/Alex.jpg" height="40" width="40" />
+      <img src="{{ url_for('static', filename='Images/Alex.jpg') }}" height="40" width="40" />
       <a href="https://discord.com/users/894305958887555104" target="_blank">
         <p class="Names">Alex</p>
       </a>
-      <img src="../static/Images/Lyle.jpg" height="40" width="40" />
+      <img src="{{ url_for('static', filename='Images/Lyle.jpg') }}" height="40" width="40" />
       <a href="https://discord.com/users/504470257436459008" target="_blank">
         <p class="Names">Lyle</p>
       </a>
-      <img src="../static/Images/Kernal.jpg" height="40" width="40" />
+      <img src="{{ url_for('static', filename='Images/Kernal.jpg') }}" height="40" width="40" />
       <a href="https://discord.com/users/1391461062808698982" target="_blank">
         <p class="Names">Kernal</p>
       </a>
-      <img src="../static/Images/Slayer.jpg" height="40" width="40" />
+      <img src="{{ url_for('static', filename='Images/Slayer.jpg') }}" height="40" width="40" />
       <a href="https://discord.com/users/769498708030259210" target="_blank">
         <p class="Names">Saint</p>
       </a>
