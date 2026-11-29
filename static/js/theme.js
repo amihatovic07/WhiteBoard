@@ -1,6 +1,7 @@
 const themeBtn = document.querySelector(".theme-toggle");
 const themeBtnIcon = document.querySelector(".theme-toggle__icon");
 
+// using theme variable from script in main.html
 function updateThemeButton(theme) {
     if (theme === "light") {
         themeBtn.setAttribute("aria-pressed", "true");

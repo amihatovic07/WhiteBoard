@@ -11,7 +11,8 @@
     --pop: #ff7aa8;
     --coin: #ffd166;
     --outline: #0e1033;
-
+    /*dark theme bg image*/
+    --bg-image: url("/static/Images/Pixelated 8-Bit Background.jpg");
     /*non-color variables*/
     /*Fonts*/
     --font-pixel: "Press Start 2P", monospace;
@@ -43,23 +44,13 @@
     --surface-2: #f1ead8;
     --text: #1d1b3a;
     --text-muted: #5b567e;
-    --primary: #159b5c;
+    --primary: #0f7a47;
     --accent: #6c5ce7;
     --pop: #e84a7f;
     --coin: #e0a100;
-    --outline: #1d1b3a;  
+    --outline: #1d1b3a; 
+    /*light theme bg image*/
+    --bg-image: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 55%, #ffffff 100%);
+
 }
 
-/* **Colour tokens (dark = default):**
-| Token | Dark (night) | Light (day) | Used for |
-|---|---|---|---|
-| `--bg` | `#1d2366` (taken from the background image's sky) | `#bfe3ff` sky blue | page background |
-| `--surface` | `#262c7a` | `#fffaf0` cream | cards, panels |
-| `--surface-2` | `#323994` | `#f1ead8` | inputs, nested panels |
-| `--text` | `#f4f1ff` | `#1d1b3a` | body text |
-| `--text-muted` | `#b9b3e6` | `#5b567e` | captions |
-| `--primary` | `#5ef2a0` mint (a toned-down version of today's neon green) | `#159b5c` | main buttons, active nav |
-| `--accent` | `#9b8cf0` cloud purple | `#6c5ce7` | links, highlights |
-| `--pop` | `#ff7aa8` pink | `#e84a7f` | errors, "danger", fun badges |
-| `--coin` | `#ffd166` yellow | `#e0a100` | success toasts, stars |
-| `--outline` | `#0e1033` | `#1d1b3a` | chunky pixel borders and shadows | */

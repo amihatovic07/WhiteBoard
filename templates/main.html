@@ -8,6 +8,7 @@
     
     <!-- small script to check light/dark theme -->
     <script>
+      //global variable theme, also used in theme.js
       let theme = localStorage.getItem("theme");
       if (theme == null) {
         if (window.matchMedia("(prefers-color-scheme: light)").matches){

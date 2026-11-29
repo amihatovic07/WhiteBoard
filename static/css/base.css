@@ -21,6 +21,11 @@ body {
     color: var(--text);
     background-color: var(--bg);
     line-height: 1.6;
+    background-image: var(--bg-image);
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+    image-rendering: pixelated;
 }
 
 /* elements that dont inherit fonts by default*/
