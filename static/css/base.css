@@ -54,9 +54,11 @@ a {
     color: var(--accent);
 }
 
-a:hover {
+/* all links except .btn class links */
+a:not(.btn):hover {
     color: var(--primary);
 }
+
 /* for keyboard only (tab) */
 :focus-visible {
     outline: 3px dashed var(--coin);
