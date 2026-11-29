@@ -1,5 +1,6 @@
 :root {
     /* dark theme colors */
+    color-scheme: dark;
     --bg: #1d2366;
     --surface: #262c7a;
     --surface-2: #323994;
@@ -27,10 +28,15 @@
     /*shapes*/
     --border: 3px solid var(--outline);
     --shadow: 4px 4px 0 var(--outline);
+    /*clamp sizes for different headings*/
+    --fs-h1: clamp(1.25rem, 1rem + 2vw, 2.25rem);
+    --fs-h2: clamp(1rem, 0.9rem + 1vw, 1.5rem);
+    --fs-h3: clamp(0.875rem, 0.8rem + 0.5vw, 1.125rem);
 
 }
 
 :root[data-theme="light"] {
+    color-scheme: light;
     /* light theme colors */
     --bg: #bfe3ff;
     --surface: #fffaf0;
