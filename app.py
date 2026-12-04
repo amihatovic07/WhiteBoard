@@ -5,8 +5,10 @@ The entry point and startup space for the web app
 """
 from flask import Flask, render_template, session, redirect, url_for
 from api.api_parent import api_bp
-from database import db, init_database
+from auth.routes import auth_bp
+from database import db, init_databasex
 from sqlalchemy import text
+
 
 # formed the Flask app instance
 app = Flask(__name__)
@@ -42,16 +44,7 @@ def check_db():
 def home():
     return render_template("home.html")
 
-# navigation endpoints for profile
-@app.route("/profile")
-def profile():
-
-    # check whether the user is logged in; redirect to registration if missing.
-    if "user_id" not in session:
-        return redirect(url_for("register"))
-
-    user = {"name": "John Doe"}
-    return render_template("profile.html", user=user)
+app.register_blueprint(auth_bp)
 
 # navigation endpoints for notes
 @app.route("/notes")

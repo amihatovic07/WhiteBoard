@@ -23,15 +23,15 @@
           ('whiteboard', 'WhiteBoard'),
           ('notes', 'Notes'),
           ('clock', 'Clock'),
-          ('profile', 'Profile')
+          ('auth.profile', 'Profile')
         ] %}
 
         {% for endpoint, label in nav_items %}
           {% set is_active = request.endpoint == endpoint %}
           <a href="{{ url_for(endpoint) }}"
-            class="{{ 'active' if is_active else '' }}"
+              class="{{ 'active' if is_active else '' }}"
             aria-current="{{ 'page' if is_active else 'false' }}">
-            {% if endpoint == 'profile' %}
+            {% if endpoint == 'auth.profile' %}
               &#128100;
             {% else %}
               {{ label }}
