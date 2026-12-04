@@ -59,6 +59,12 @@ def clock():
 def whiteboard():
     return render_template("whiteboard.html")
 
+# navigation endpoints for world map
+
+@app.route("/world_map")
+def world_map():
+    return render_template("world_map.html")
+
 # navigation endpoints for projects
 @app.route("/projects")
 def projects():
