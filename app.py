@@ -3,13 +3,17 @@ app.py
 
 The entry point and startup space for the web app
 """
-from flask import Flask, render_template
+from flask import Flask, render_template, session, redirect, url_for
 from api.api_parent import api_bp
 from database import db, init_database
 from sqlalchemy import text
 
 # formed the Flask app instance
 app = Flask(__name__)
+
+# set the secret key for session management
+app.config["SECRET_KEY"] = "dev-secret-key"
+
 
 # initialized the database
 init_database(app)
@@ -41,6 +45,11 @@ def home():
 # navigation endpoints for profile
 @app.route("/profile")
 def profile():
+
+    # check whether the user is logged in; redirect to registration if missing.
+    if "user_id" not in session:
+        return redirect(url_for("register"))
+
     user = {"name": "John Doe"}
     return render_template("profile.html", user=user)
 
