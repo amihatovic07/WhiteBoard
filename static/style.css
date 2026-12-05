@@ -231,8 +231,11 @@ footer a {
   padding-top: 0px;
   height: 40px;
 }
+
 .strokeWidthControls label {
-  width: 115px;
+  display:flex;
+  flex-direction: column;
+  width: 125px;
   height: 30px;
   color:white;
   background-color:rgb(71, 138, 72);
@@ -240,6 +243,15 @@ footer a {
   border-radius: 5px;
   transition: 0.3s ease;
 }
+
+.strokeWidthControls  label  p {
+  display: flex;
+  width:125px;
+  margin: 0;
+  justify-content: center;
+  align-items: center;
+}
+
 .strokeWidthControls label:hover{
   background-color: rgb(94, 170, 104);
   border:2px solid rgba(2, 66, 11, 0.938);
@@ -247,40 +259,11 @@ footer a {
   transform: scale(1.05);
 }
 
-.strokeColorControls label {
-  width: 115px;
-  height: 30px;
-  color:white;
-  background-color:rgb(71, 138, 72);
-  border:2px solid rgb(11, 63, 11);
-  border-radius: 5px;
-  transition: 0.3s ease;
-}
-.strokeColorControls label:hover{
-  background-color: rgb(94, 170, 104);
-  border:2px solid rgba(2, 66, 11, 0.938);
-  border-radius: 5px;
-  transform: scale(1.05);
+.strokeWidthControls {
+  display: flex;
+  flex-direction: row;
 }
 
-
-.strokeWidthControls label p {
-  justify-content: center;
-  display:flex;
-  align-items: center;
-  padding-top: 2px;
-  flex-direction: column;
-}
-.strokeColorControls label p {
-  justify-content: center;
-  display:flex;
-  align-items: center;
-  padding-top: 2px;
-}
-
-#stroke-range{
-  accent-color: rgb(71, 138, 72);
-}
 #stroke-number{
   background-color:rgb(71, 138, 72);
   color:white;
@@ -290,7 +273,52 @@ footer a {
   text-align: center;
 }
 
+.strokeColorControls {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: row;
+  
+}
+.strokeColorControls label {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 115px;
+  height: 30px;
+  color:white;
+  background-color:rgb(71, 138, 72);
+  border:2px solid rgb(11, 63, 11);
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+.strokeColorControls label:hover{
+  background-color: rgb(94, 170, 104);
+  border:2px solid rgba(2, 66, 11, 0.938);
+  border-radius: 5px;
+  transform: scale(1.05);
+}
+
+#stroke-range{
+  accent-color: rgb(71, 138, 72);
+}
+
+#stroke-number{
+  background-color:rgb(71, 138, 72);
+  color:white;
+  width:fit-content;
+  border:2px solid rgb(11, 63, 11);
+  border-radius: 5px;
+  text-align: center;
+}
+
+.strokeColorControls label p {
+  margin: 0;
+}
+
 #color {
+  transform:translateY(-1px);
   width: 40px;
   height: 31px;
   padding: 0px;
@@ -305,3 +333,13 @@ footer a {
   transform:translateY(10px);
   height: 40px;
 }
+
+
+
+
+
+
+
+
+
+
