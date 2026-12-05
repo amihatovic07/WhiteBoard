@@ -1,5 +1,5 @@
 const themeBtn = document.querySelector(".theme-toggle");
-const themeBtnIcon = document.querySelector(".theme-toggle__icon");
+const themeBtnIcon = document.querySelector(".theme-toggle_icon");
 
 // using theme variable from script in main.html
 function updateThemeButton(theme) {
