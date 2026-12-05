@@ -131,3 +131,72 @@ input[type="radio"] {
 .color-picker::-webkit-color-swatch-wrapper { padding: 0; }   
 .color-picker::-webkit-color-swatch          { border: none; }  
 .color-picker::-moz-color-swatch             { border: none; }   
+
+.toast-region {
+    position: fixed;
+    bottom: var(--space-4);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    z-index: 1000;
+    pointer-events: none;
+}
+
+@media (min-width: 600px) {
+    .toast-region {
+        right: var(--space-4);
+        left: auto;
+        transform: none;
+    }
+
+}
+
+.toast {
+    background: var(--surface);
+    color: var(--text);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: var(--space-3) var(--space-3);
+    font-weight: 800;
+    pointer-events: auto;
+    animation: toast-in 200ms steps(4);
+}
+
+.toast--success {
+    background: var(--coin);
+    color: var(--outline);
+}
+
+.toast--error {
+    background: var(--pop);
+    color: var(--outline);
+}
+
+.toast--leaving {
+    animation: toast-out 200ms steps(4) forwards;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes toast-out {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+    to {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
