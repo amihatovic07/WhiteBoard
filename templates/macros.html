@@ -1,8 +1,8 @@
 {% macro empty_state(text, title="Area Locked", icon="🔒")%}
     <section class="card empty-state">
-        <div aria-hidden="true" class="empty-state_icon">{{icon}}</div>
-        <h2 class="empty-state_title">{{title}}</h2>
-        <p class="empty-state_text">{{text}}</p>
+        <div aria-hidden="true" class="empty-state_icon">{{ icon }}</div>
+        <h2 class="empty-state_title">{{ title }}</h2>
+        <p class="empty-state_text">{{ text }}</p>
         <a class="btn btn--ghost" href="{{ url_for('home') }}">◀ Back to Hub</a>
     </section>
 {% endmacro %}

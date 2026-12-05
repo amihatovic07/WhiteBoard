@@ -222,3 +222,39 @@ input[type="radio"] {
     max-width: 40ch;
     margin: 0 auto var(--space-5);
 }
+
+/*Avatar component, for admin pics*/
+.avatar {
+    width: 64px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    background: var(--surface-2);
+    display: block;
+}
+
+.avatar--sm {
+    width: 40px;
+}
+
+.avatar--lg {
+    width: 96px;
+}
+
+/* badge componet */
+.badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--coin);
+    color: var(--outline);
+    border: 2px solid var(--outline);
+}
+
+.badge--pop {
+    background: var(--pop);
+}
