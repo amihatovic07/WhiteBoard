@@ -39,33 +39,39 @@ def home():
     return render_template("home.html")
 
 # navigation endpoints for profile
-@app.route("/profile")
+@app.route("/profile", methods=["GET"])
 def profile():
     user = {"name": "John Doe"}
     return render_template("profile.html", user=user)
 
 # navigation endpoints for notes
-@app.route("/notes")
+@app.route("/notes", methods=["GET"])
 def notes():
     return render_template("notes.html")
 
+# navigation endpoints for posting notes
+@app.route("/post-notes", methods=["POST"])
+def post_notes():
+    message = "Posting notes!"
+    return render_template("notes.html", message=message)
+
 # navigation endpoints for clock
-@app.route("/clock")
+@app.route("/clock", methods=["GET"])
 def clock():
     return render_template("clock.html")
 
 # navigation endpoints for whiteboard
-@app.route("/whiteboard")
+@app.route("/whiteboard", methods=["GET"])
 def whiteboard():
     return render_template("whiteboard.html")
 
 # navigation endpoints for projects
-@app.route("/projects")
+@app.route("/projects", methods=["GET"])
 def projects():
     return render_template("projects.html")
 
 # navigation endpoints for forum
-@app.route("/forum")
+@app.route("/forum", methods=["GET"])
 def forum():
     return render_template("forum.html")
 
