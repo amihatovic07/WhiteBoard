@@ -1,3 +1,4 @@
+/* Button Component */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -17,13 +18,6 @@
     transition: transform 80ms, box-shadow 80ms;
 }
 
-.btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: var(--shadow);
-}
-
 .btn:hover {
     transform: translate(-1px, -1px);
     box-shadow: 5px 5px 0 var(--outline);
@@ -32,6 +26,13 @@
 .btn:active {
     transform: translate(4px, 4px);
     box-shadow: 0 0 0 var(--outline);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--shadow);
 }
 
 .btn--primary {
@@ -48,4 +49,25 @@
     background: transparent;
 }
 
+/*card component*/
+.card {
+    background: var(--surface);
+    color: var(--text);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: var(--space-5);
+}
 
+.card_title {
+    margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-4);
+    padding: var(--space-3) var(--space-5);
+    background: var(--surface-2);
+    border-bottom: var(--border);
+    font-family: var(--font-pixel);
+    font-size: var(--fs-h3);
+}
+
+/* removing of default bottom margins of last child*/
+.card > :last-child {
+    margin-bottom: 0;
+}
