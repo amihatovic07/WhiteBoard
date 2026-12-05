@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}" />
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
     <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/toast.js') }}" defer></script>
     {% block styles %}{% endblock styles %}
     {% block scripts %}{% endblock scripts %} 
   </head>
@@ -47,7 +48,9 @@
           ('whiteboard', 'WhiteBoard'),
           ('notes', 'Notes'),
           ('clock', 'Clock'),
-          ('profile', 'Profile')
+          ('profile', 'Profile'),
+          ('forum', 'Forum'),
+          ('projects', 'Projects')
         ] %}
 
         {% for endpoint, label in nav_items %}
@@ -66,7 +69,7 @@
         <!-- following accessibility guidlines -->
         <button type="button" class="theme-toggle btn btn--primary" aria-label="Light Theme" aria-pressed="false">
           <!-- we dont want screen reader to read this, so aria-hidden="true" -->
-          <span class="theme-toggle__icon" aria-hidden="true">*</span>
+          <span class="theme-toggle_icon" aria-hidden="true">*</span>
         </button>
       </nav>
     </header>
@@ -95,5 +98,6 @@
       </a>
       <p class="copy">&copy; 2026 WhiteBoard</p>
     </footer>
+    <div class="toast-region" role="status" aria-live="polite"></div>
   </body>
 </html>
