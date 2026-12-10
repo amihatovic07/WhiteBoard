@@ -6,7 +6,7 @@ The entry point and startup space for the web app
 from flask import Flask, render_template, session, redirect, url_for
 from api.api_parent import api_bp
 from auth.routes import auth_bp
-from database import db, init_databasex
+from database import db, init_database
 from sqlalchemy import text
 
 
