@@ -5,4 +5,49 @@
 
 <p>Placeholder text</p>
 
+<p>
+  <button type="button" class="btn">Default</button>
+  <button type="button" class="btn btn--primary">Primary</button>
+  <a href="#" class="btn btn--ghost">Ghost link</a>
+  <button type="button" class="btn btn--danger">Danger</button>
+  <button type="button" class="btn btn--primary" disabled>Disabled</button>
+</p>
+
+<section class="card">
+  <h2 class="card_title">Quest Log</h2>
+  <p>Defeat the bugs in theme.js. Reward: 50 XP and a working toggle.</p>
+  <button type="button" class="btn btn--primary">Accept ▶</button>
+</section>
+
+<div class="card">
+  <p>A card without a title bar, just a panel.</p>
+</div>
+
+<div class="card">
+  <h2 class="card_title">Character Select</h2>
+  <div class="field">
+    <label class="label" for="test-name">Username</label>
+    <input class="input" id="test-name" type="text" placeholder="e.g. Toni">
+  </div>
+  <div class="field">
+    <label class="label" for="test-zone">Timezone</label>
+    <input class="input" id="test-zone" type="text" value="Mars/Olympus_Mons" aria-invalid="true">
+  </div>
+  <div class="field">
+    <label class="label" for="test-range">Stroke width</label>
+    <input id="test-range" type="range" min="1" max="100">
+  </div>
+  <div class="field">
+    <label class="label" for="test-color">Colour</label>
+    <input class="color-picker" id="test-color" type="color" value="#ff7aa8">
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="card_title">The Party</h2>
+  <img class="avatar avatar--sm" src="{{ url_for('static', filename='Images/Alex.jpg') }}" alt="Alex">
+  <img class="avatar" src="{{ url_for('static', filename='Images/Lyle.jpg') }}" alt="Lyle">
+  <img class="avatar avatar--lg" src="{{ url_for('static', filename='Images/Kernal.jpg') }}" alt="Kernal">
+  <p><span class="badge">Soon</span> <span class="badge badge--pop">New</span></p>
+</div>
 {% endblock %}
