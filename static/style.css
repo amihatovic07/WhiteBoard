@@ -95,11 +95,6 @@ nav.navbar a.active {
     transform 0.2s ease;
 }
 
-main {
-  padding-top: 50px;
-  margin-left: 40px;
-}
-
 main h1 {
   color: var(--text);
   border-bottom: 3px solid var(--primary);

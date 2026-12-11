@@ -1,0 +1,7 @@
+.main-content {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: clamp(var(--space-4), 4vw, var(--space-7));
+}
+
