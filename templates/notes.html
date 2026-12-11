@@ -15,7 +15,7 @@
 
 <section class="card">
   <h2 class="card_title">Quest Log</h2>
-  <p>Defeat the bugs in theme.js. Reward: 50 XP and a working toggle.</p>
+  <p>Fix the bugs in theme.js. Reward: A working toggle.</p>
   <button type="button" class="btn btn--primary">Accept ▶</button>
 </section>
 
@@ -50,4 +50,8 @@
   <img class="avatar avatar--lg" src="{{ url_for('static', filename='Images/Kernal.jpg') }}" alt="Kernal">
   <p><span class="badge">Soon</span> <span class="badge badge--pop">New</span></p>
 </div>
+
+<button type="button" id="toast-btn" class="btn" onclick="showToast('Toast!',)">Toast!</button>
+<button type="button" id="toast-btn" class="btn btn--primary" onclick="showToast('Toast Successful!', 'success')">Toast!</button>
+<button type="button" id="toast-btn" class="btn btn--danger" onclick="showToast('Toast Error!', 'error')">Toast!</button>
 {% endblock %}
