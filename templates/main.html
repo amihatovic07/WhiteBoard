@@ -42,48 +42,15 @@
 </head>
 
 <body>
-  <header>
-    <img
-      src="{{ url_for('static', filename='Images/Favcon.jpg') }}"
-      alt="logo"
-      class="logopic"
-    >
+  <header class="site-header">   
+    <div class="site-header_inner">
+      <a href="{{ url_for('home') }}" class="brand">
+        <img src="{{ url_for('static', filename='Images/Favcon.jpg') }}"
+        alt=""
+        class="brand_logo">
+        <span class="brand_name">L'Ordre's Hub</span>
+      </a>
 
-    <a href="https://discord.gg/VsmHt6cH6"
-       class="community-logo"
-       target="_blank"
-       rel="noopener noreferrer">
-      <h2 class="lordreText">L'Ordre's Hub</h2>
-    </a>
-
-    <nav class="navbar">
-      {% set nav_items = [
-        ('home', 'Home'),
-        ('whiteboard', 'WhiteBoard'),
-        ('notes', 'Notes'),
-        ('clock', 'Clock'),
-        ('auth.profile', 'Profile'),
-        ('forum', 'Forum'),
-        ('projects', 'Projects')
-      ] %}
-
-      {% for endpoint, label in nav_items %}
-        {% set is_active = request.endpoint == endpoint %}
-
-        <a href="{{ url_for(endpoint) }}"
-           class="{{ 'active' if is_active else '' }}"
-           aria-current="{{ 'page' if is_active else 'false' }}">
-
-          {% if endpoint == 'auth.profile' %}
-            &#128100;
-          {% else %}
-            {{ label }}
-          {% endif %}
-
-        </a>
-      {% endfor %}
-
-      <!-- Theme toggle -->
       <button
         type="button"
         class="theme-toggle btn btn--primary"
@@ -91,10 +58,42 @@
         aria-pressed="false">
         <span class="theme-toggle_icon" aria-hidden="true">*</span>
       </button>
-    </nav>
-  </header>
 
-  <div class="about area"></div>
+      <button class="nav-toggle btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        MENU
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        {% set nav_items = [
+          ('home', 'Home'),
+          ('whiteboard', 'WhiteBoard'),
+          ('notes', 'Notes'),
+          ('clock', 'Clock'),
+          ('auth.profile', 'Profile'),
+          ('forum', 'Forum'),
+          ('projects', 'Projects')
+        ] %}
+        <ul class="site-nav_list">
+          {% for endpoint, label in nav_items %}
+            {% set is_active = request.endpoint == endpoint %}
+            <li>
+              <a href="{{ url_for(endpoint) }}"
+                class="site-nav_link"
+                aria-current="{{ 'page' if is_active else 'false' }}"
+                {% if endpoint == 'auth.profile' %} aria-label="Profile" {% endif %}>
+
+                {% if endpoint == 'auth.profile' %}
+                  &#128100;
+                {% else %}
+                  {{ label }}
+                {% endif %}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>   
 
   <main class="main-content">
     {% block content %}{% endblock %}

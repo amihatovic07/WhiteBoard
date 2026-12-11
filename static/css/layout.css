@@ -5,3 +5,111 @@
     padding: clamp(var(--space-4), 4vw, var(--space-7));
 }
 
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: var(--border);
+}
+
+.site-header_inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: var(--space-3) clamp(var(--space-4), 4vw, var(--space-7));
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text);
+    text-decoration: none;
+    margin-right: auto;
+}
+
+.brand_logo {
+    width: 40px;
+    height: 40px;
+    border: var(--border);
+    image-rendering: pixelated;
+}
+
+.brand_name {
+    font-family: var(--font-pixel);
+    font-size: clamp(0.625rem, 0.5rem + 0.6vw, 0.875rem);
+}
+
+.site-nav {
+    display: none;
+    width: 100%;
+}
+
+.site-nav--open {
+    display: block;
+}
+
+.site-nav_list {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    background: var(--surface-2);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: var(--space-2);
+}
+
+.site-nav_link {
+    display: block;
+    min-height: 44px;
+    padding: var(--space-3) var(--space-4);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 800;
+}
+
+.site-nav_link:hover {
+    background: var(--surface);
+}
+
+.site-nav_link[aria-current="page"] {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.site-nav_link[aria-current="page"]:hover {
+    color: var(--on-primary);
+}
+
+.site-nav_link[aria-current="page"]::before {
+    content: "▶ ";
+}
+
+@media (min-width: 900px) {
+    .nav-toggle {
+        display: none;
+    }
+
+    .site-nav {
+        display: block;
+        width: auto;
+    }
+
+    .site-nav_list {
+        flex-direction: row;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+
+    .theme-toggle {
+        order: 1;
+    }
+}
