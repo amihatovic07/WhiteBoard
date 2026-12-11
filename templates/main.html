@@ -1,103 +1,143 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='Images/Favcon.jpg') }}"/>
-    <title>WhiteBoard</title>
-    
-    <!-- small script to check light/dark theme -->
-    <script>
-      //global variable theme, also used in theme.js
-      let theme = localStorage.getItem("theme");
-      if (theme == null) {
-        if (window.matchMedia("(prefers-color-scheme: light)").matches){
-          theme = "light";
-        }
-        else {
-          theme = "dark";
-        }
-      }
-      document.documentElement.dataset.theme = theme;
-    </script>
-    <!-- fonts -->
-    <!-- Start 2P font + Nunito font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <!-- /fonts -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon"
+        href="{{ url_for('static', filename='Images/Favcon.jpg') }}">
+  <title>WhiteBoard</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
-    <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
-    <script src="{{ url_for('static', filename='js/toast.js') }}" defer></script>
-    {% block styles %}{% endblock styles %}
-    {% block scripts %}{% endblock scripts %} 
-  </head>
+  <script>
+    let theme = localStorage.getItem("theme");
 
-  <body>
-    <header>
-      <img src="{{ url_for('static', filename='Images/Favcon.jpg')}}" alt="logo" class="logopic" />
-      <a href="https://discord.gg/VsmHt6cH6" class="community-logo" target="_blank" rel="noopener noreferrer"><h2 class="lordreText">L'Ordre's Hub</h2></a>
+    if (theme === null) {
+      theme = window.matchMedia("(prefers-color-scheme: light)").matches
+        ? "light"
+        : "dark";
+    }
 
-      <nav class="navbar">
-        {% set nav_items = [
-          ('home', 'Home'),
-          ('whiteboard', 'WhiteBoard'),
-          ('notes', 'Notes'),
-          ('clock', 'Clock'),
-          ('profile', 'Profile'),
-          ('forum', 'Forum'),
-          ('projects', 'Projects')
-        ] %}
+    document.documentElement.dataset.theme = theme;
+  </script>
 
-        {% for endpoint, label in nav_items %}
-          {% set is_active = request.endpoint == endpoint %}
-          <a href="{{ url_for(endpoint) }}"
-            class="{{ 'active' if is_active else '' }}"
-            aria-current="{{ 'page' if is_active else 'false' }}">
-            {% if endpoint == 'profile' %}
-              &#128100;
-            {% else %}
-              {{ label }}
-            {% endif %}
-          </a>
-        {% endfor %}
-        <!-- theme toggle button -->
-        <!-- following accessibility guidlines -->
-        <button type="button" class="theme-toggle btn btn--primary" aria-label="Light Theme" aria-pressed="false">
-          <!-- we dont want screen reader to read this, so aria-hidden="true" -->
-          <span class="theme-toggle_icon" aria-hidden="true">*</span>
-        </button>
-      </nav>
-    </header>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
 
-    <div class="about area"></div>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
 
-    <main class="main-content">{% block content %} {% endblock %}</main>
+  <!-- WhiteBoard CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-    <footer>
-      <h2 class="Authors">Authors:</h2>
-      <img src="{{ url_for('static', filename='Images/Alex.jpg') }}" height="40" width="40" />
-      <a href="https://discord.com/users/894305958887555104" target="_blank">
-        <p class="Names">Alex</p>
-      </a>
-      <img src="{{ url_for('static', filename='Images/Lyle.jpg') }}" height="40" width="40" />
-      <a href="https://discord.com/users/504470257436459008" target="_blank">
-        <p class="Names">Lyle</p>
-      </a>
-      <img src="{{ url_for('static', filename='Images/Kernal.jpg') }}" height="40" width="40" />
-      <a href="https://discord.com/users/1391461062808698982" target="_blank">
-        <p class="Names">Kernal</p>
-      </a>
-      <img src="{{ url_for('static', filename='Images/Slayer.jpg') }}" height="40" width="40" />
-      <a href="https://discord.com/users/769498708030259210" target="_blank">
-        <p class="Names">Saint</p>
-      </a>
-      <p class="copy">&copy; 2026 WhiteBoard</p>
-    </footer>
-    <div class="toast-region" role="status" aria-live="polite"></div>
-  </body>
+  <!-- JavaScript -->
+  <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/toast.js') }}" defer></script>
+
+  {% block styles %}{% endblock styles %}
+  {% block scripts %}{% endblock scripts %}
+</head>
+
+<body>
+  <header>
+    <img
+      src="{{ url_for('static', filename='Images/Favcon.jpg') }}"
+      alt="logo"
+      class="logopic"
+    >
+
+    <a href="https://discord.gg/VsmHt6cH6"
+       class="community-logo"
+       target="_blank"
+       rel="noopener noreferrer">
+      <h2 class="lordreText">L'Ordre's Hub</h2>
+    </a>
+
+    <nav class="navbar">
+      {% set nav_items = [
+        ('home', 'Home'),
+        ('whiteboard', 'WhiteBoard'),
+        ('notes', 'Notes'),
+        ('clock', 'Clock'),
+        ('auth.profile', 'Profile'),
+        ('forum', 'Forum'),
+        ('projects', 'Projects')
+      ] %}
+
+      {% for endpoint, label in nav_items %}
+        {% set is_active = request.endpoint == endpoint %}
+
+        <a href="{{ url_for(endpoint) }}"
+           class="{{ 'active' if is_active else '' }}"
+           aria-current="{{ 'page' if is_active else 'false' }}">
+
+          {% if endpoint == 'auth.profile' %}
+            &#128100;
+          {% else %}
+            {{ label }}
+          {% endif %}
+
+        </a>
+      {% endfor %}
+
+      <!-- Theme toggle -->
+      <button
+        type="button"
+        class="theme-toggle btn btn--primary"
+        aria-label="Light Theme"
+        aria-pressed="false">
+        <span class="theme-toggle_icon" aria-hidden="true">*</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="about area"></div>
+
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <h2 class="Authors">Authors:</h2>
+
+    <img src="{{ url_for('static', filename='Images/Alex.jpg') }}"
+         height="40" width="40" alt="Alex">
+    <a href="https://discord.com/users/894305958887555104"
+       target="_blank" rel="noopener noreferrer">
+      <p class="Names">Alex</p>
+    </a>
+
+    <img src="{{ url_for('static', filename='Images/Lyle.jpg') }}"
+         height="40" width="40" alt="Lyle">
+    <a href="https://discord.com/users/504470257436459008"
+       target="_blank" rel="noopener noreferrer">
+      <p class="Names">Lyle</p>
+    </a>
+
+    <img src="{{ url_for('static', filename='Images/Kernel.jpg') }}"
+         height="40" width="40" alt="Kernel">
+    <a href="https://discord.com/users/1391461062808698982"
+       target="_blank" rel="noopener noreferrer">
+      <p class="Names">Kernel</p>
+    </a>
+
+    <img src="{{ url_for('static', filename='Images/Slayer.jpg') }}"
+         height="40" width="40" alt="Saint">
+    <a href="https://discord.com/users/769498708030259210"
+       target="_blank" rel="noopener noreferrer">
+      <p class="Names">Saint</p>
+    </a>
+
+    <p class="copy">&copy; 2026 WhiteBoard</p>
+  </footer>
+
+  <div class="toast-region"
+       role="status"
+       aria-live="polite"></div>
+</body>
 </html>
