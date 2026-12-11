@@ -75,7 +75,7 @@
         ] %}
         <ul class="site-nav_list">
           {% for endpoint, label in nav_items %}
-            {% set is_active = request.endpoint == endpoint %}
+            {% set is_active = (request.endpoint == endpoint) or (request.endpoint == 'auth.register' and endpoint == 'auth.profile') %}
             <li>
               <a href="{{ url_for(endpoint) }}"
                 class="site-nav_link"
