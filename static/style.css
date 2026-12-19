@@ -23,35 +23,6 @@ main p {
   font-weight: 800;
 }
 
-footer {
-  color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  margin-top: auto;
-  padding: 1rem 30px;
-}
-
-.Authors {
-  color: var(--primary);
-  margin: 5px;
-}
-
-.Names {
-  font-size: 15px;
-  padding: 10px;
-  margin: 0;
-}
-
-footer a {
-  text-decoration: none;
-  color: var(--text-muted);
-}
-
-.copy {
-  font-size: 12px;
-  margin: 0 0 0 auto;
-}
-
 #whiteboard { 
   /* DO NOT SET WHITEBOARD HEIGHT AND WIDTH HERE 
      ONLY SET HEIGHT AND WIDTH IN WHITEBOARD.JS

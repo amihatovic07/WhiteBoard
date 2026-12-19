@@ -100,38 +100,28 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer>
-    <h2 class="Authors">Authors:</h2>
-
-    <img src="{{ url_for('static', filename='Images/Alex.jpg') }}"
-         height="40" width="40" alt="Alex">
-    <a href="https://discord.com/users/894305958887555104"
-       target="_blank" rel="noopener noreferrer">
-      <p class="Names">Alex</p>
-    </a>
-
-    <img src="{{ url_for('static', filename='Images/Lyle.jpg') }}"
-         height="40" width="40" alt="Lyle">
-    <a href="https://discord.com/users/504470257436459008"
-       target="_blank" rel="noopener noreferrer">
-      <p class="Names">Lyle</p>
-    </a>
-
-    <img src="{{ url_for('static', filename='Images/Kernel.jpg') }}"
-         height="40" width="40" alt="Kernel">
-    <a href="https://discord.com/users/1391461062808698982"
-       target="_blank" rel="noopener noreferrer">
-      <p class="Names">Kernel</p>
-    </a>
-
-    <img src="{{ url_for('static', filename='Images/Slayer.jpg') }}"
-         height="40" width="40" alt="Saint">
-    <a href="https://discord.com/users/769498708030259210"
-       target="_blank" rel="noopener noreferrer">
-      <p class="Names">Saint</p>
-    </a>
-
-    <p class="copy">&copy; 2026 WhiteBoard</p>
+  <footer class="site-footer">
+    <div class="site-footer_inner">
+      <h2 class="site-footer_title">The Party</h2>
+      {% set party = [
+          ('Alex', 'Alex.jpg', '894305958887555104'),
+          ('Lyle', 'Lyle.jpg', '504470257436459008'),
+          ('Kernel', 'Kernel.jpg', '1391461062808698982'),
+          ('Saint', 'Slayer.jpg', '769498708030259210'),
+          ('Toni', 'Toni.jpg', '1363230138652688525'),
+        ] %}
+      <ul class="party">
+        {% for name, image, id in party %}
+          <li>
+            <a href="https://discord.com/users/{{ id }}" target="_blank" rel="noopener noreferrer" class="party_member">
+              <img src="{{ url_for('static', filename='Images/party/' ~ image) }}" alt="" loading="lazy" width="64" height="64" class="avatar">
+              <span class="party_name">{{ name }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+      <p class="site-footer_copy">&copy; 2026 WhiteBoard</p>
+    </div>
   </footer>
 
   <div class="toast-region"

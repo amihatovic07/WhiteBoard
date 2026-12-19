@@ -91,6 +91,62 @@
     content: "▶ ";
 }
 
+.site-footer {
+    margin-top: auto;
+    background: var(--surface);
+    border-top: var(--border);
+}
+
+.site-footer_inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.site-footer_title {
+    text-align: center;
+    font-size: clamp(0.625rem, 0.5rem + 0.6vw, 0.875rem);
+}
+
+.party {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    max-width: 100%;
+}
+
+.party_member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    background: var(--surface-2);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 80ms, box-shadow 80ms;
+}
+
+.party_member:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--outline);
+}
+
+.party_name {
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.site-footer_copy {
+    color: var(--text-muted);
+    font-size: small;
+}
+
 @media (min-width: 900px) {
     .nav-toggle {
         display: none;
