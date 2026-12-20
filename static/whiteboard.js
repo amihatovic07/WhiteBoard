@@ -1,10 +1,5 @@
-const socket = io();
 const canvas = document.getElementById("whiteboard");
 const ctx = canvas.getContext("2d"); // ctx = context
-
-socket.on('connect', () => {
-    console.log("Connected to server");
-});
 
 // only adjust the canvas height and width here 
 canvas.width = 1450;
