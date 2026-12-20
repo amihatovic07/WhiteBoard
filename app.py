@@ -8,6 +8,9 @@ from api.api_parent import api_bp
 from auth.routes import auth_bp
 from database import db, init_database
 from sqlalchemy import text
+from config import socketio
+import engines.sockets 
+
 
 
 # formed the Flask app instance
@@ -16,6 +19,8 @@ app = Flask(__name__)
 # set the secret key for session management
 app.config["SECRET_KEY"] = "dev-secret-key"
 
+# initialize sockets for multi-user connections
+socketio.init_app(app)
 
 # initialized the database
 init_database(app)
@@ -85,4 +90,4 @@ def forum():
 
 # Run the Flask app locally
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    socketio.run(app, host="0.0.0.0", port=5000, debug=True)
