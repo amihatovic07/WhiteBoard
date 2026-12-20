@@ -1,0 +1,58 @@
+:root {
+    /* dark theme colors */
+    color-scheme: dark;
+    --bg: #1d2366;
+    --surface: #262c7a;
+    --surface-2: #323994;
+    --text: #f4f1ff;
+    --text-muted: #b9b3e6;
+    --primary: #5ef2a0;
+    --on-primary: #0e1033;
+    --accent: #9b8cf0;
+    --pop: #ff7aa8;
+    --coin: #ffd166;
+    --outline: #0e1033;
+    /*dark theme bg image*/
+    --bg-image: url("/static/Images/darkThemeBgNew.png");
+    /*non-color variables*/
+    /*Fonts*/
+    --font-pixel: "Press Start 2P", monospace;
+    --font-body: "Nunito", system-ui, sans-serif;
+    /*spacing*/
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    /*shapes*/
+    --border: 3px solid var(--outline);
+    --shadow: 4px 4px 0 var(--outline);
+    /*clamp sizes for different headings*/
+    --fs-h1: clamp(1.25rem, 1rem + 2vw, 2.25rem);
+    --fs-h2: clamp(1rem, 0.9rem + 1vw, 1.5rem);
+    --fs-h3: clamp(0.875rem, 0.8rem + 0.5vw, 1.125rem);
+
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    /* light theme colors */
+    --bg: #bfe3ff;
+    --surface: #fffaf0;
+    --surface-2: #f1ead8;
+    --text: #1d1b3a;
+    --text-muted: #5b567e;
+    --primary: #0f7a47;
+    --on-primary: #ffffff;
+    --accent: #6c5ce7;
+    --pop: #e84a7f;
+    --coin: #e0a100;
+    --outline: #1d1b3a; 
+    /*light theme bg image*/
+    --bg-image: url("/static/Images/lightThemeBg.png");
+
+}
+

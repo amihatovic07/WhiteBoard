@@ -1,0 +1,260 @@
+/* Button Component */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-3) var(--space-5);
+    font-family: var(--font-pixel);
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--text);
+    background: var(--surface-2);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 80ms, box-shadow 80ms;
+    border-radius: 0; /*removes rounded corner from safari*/
+}
+
+.btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--outline);
+}
+
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--outline);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--shadow);
+}
+
+.btn--primary {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.btn--danger {
+    background: var(--pop);
+    color: var(--outline);
+}
+
+.btn--ghost {
+    background: transparent;
+}
+
+/*card component*/
+.card {
+    background: var(--surface);
+    color: var(--text);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: var(--space-5);
+}
+
+.card_title {
+    margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) var(--space-4);
+    padding: var(--space-3) var(--space-5);
+    background: var(--surface-2);
+    border-bottom: var(--border);
+    font-family: var(--font-pixel);
+    font-size: var(--fs-h3);
+}
+
+/* removing of default bottom margins of last child*/
+.card > :last-child {
+    margin-bottom: 0;
+}
+
+/*field and label component*/
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.label {
+    font-weight: 800;
+    color: var(--text);
+}
+
+/* spacing between stacked fields */
+.field + .field {
+    margin-top: var(--space-4);
+}
+
+/* input component */
+.input {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface-2);
+    color: var(--text);
+    border: var(--border);
+    box-shadow: inset 3px 3px 0 rgb(0 0 0 / 0.25);
+    border-radius: 0; /*removes rounded corner from safari*/
+}
+
+.input::placeholder {
+    color: var(--text-muted);
+}
+
+.input[aria-invalid="true"] {
+    border-color: var(--pop);
+}
+
+/* different types of inputs */
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] { 
+    accent-color: var(--primary); 
+}
+
+/* color picker input */
+.color-picker {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: var(--border);
+    background: none;
+    cursor: pointer;
+}
+
+/* color picker style on diff browsers*/
+.color-picker::-webkit-color-swatch-wrapper { padding: 0; }   
+.color-picker::-webkit-color-swatch          { border: none; }  
+.color-picker::-moz-color-swatch             { border: none; }   
+
+.toast-region {
+    position: fixed;
+    bottom: var(--space-4);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    z-index: 1000;
+    pointer-events: none;
+}
+
+@media (min-width: 600px) {
+    .toast-region {
+        right: var(--space-4);
+        left: auto;
+        transform: none;
+    }
+
+}
+
+.toast {
+    background: var(--surface);
+    color: var(--text);
+    border: var(--border);
+    box-shadow: var(--shadow);
+    padding: var(--space-3) var(--space-3);
+    font-weight: 800;
+    pointer-events: auto;
+    animation: toast-in 200ms steps(4);
+}
+
+.toast--success {
+    background: var(--coin);
+    color: var(--outline);
+}
+
+.toast--error {
+    background: var(--pop);
+    color: var(--outline);
+}
+
+.toast--leaving {
+    animation: toast-out 200ms steps(4) forwards;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes toast-out {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+    to {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
+/*empty state component*/
+/*used when a page is incomplete, always used with .card class*/
+.empty-state {
+    text-align: center;
+    padding: var(--space-7) var(--space-5);
+}
+
+.empty-state_icon {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: var(--space-4);
+}
+
+.empty-state_title {
+    margin: 0 0 var(--space-3);
+}
+
+.empty-state_text {
+    color: var(--text-muted);
+    max-width: 40ch;
+    margin: 0 auto var(--space-5);
+}
+
+/*Avatar component, for admin pics*/
+.avatar {
+    width: 64px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: var(--border);
+    box-shadow: var(--shadow);
+    background: var(--surface-2);
+    display: block;
+}
+
+.avatar--sm {
+    width: 40px;
+}
+
+.avatar--lg {
+    width: 96px;
+}
+
+/* badge componet */
+.badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--coin);
+    color: var(--outline);
+    border: 2px solid var(--outline);
+}
+
+.badge--pop {
+    background: var(--pop);
+}

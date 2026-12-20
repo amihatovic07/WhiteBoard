@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='world_map.css') }}">
+
+
+<!--  Making the container for the world map where the map and markers will be seperate layers  --->
+
+<div class="map-container">
+
+    <img src="{{ url_for('static', filename='Images/world_map.svg') }}" alt="World map">
+<div class="markers-layer">
+    <div class="marker"></div>
+</div>
+
+</div>

@@ -3,13 +3,19 @@ app.py
 
 The entry point and startup space for the web app
 """
-from flask import Flask, render_template
+from flask import Flask, render_template, session, redirect, url_for
 from api.api_parent import api_bp
+from auth.routes import auth_bp
 from database import db, init_database
 from sqlalchemy import text
 
+
 # formed the Flask app instance
 app = Flask(__name__)
+
+# set the secret key for session management
+app.config["SECRET_KEY"] = "dev-secret-key"
+
 
 # initialized the database
 init_database(app)
@@ -38,34 +44,42 @@ def check_db():
 def home():
     return render_template("home.html")
 
-# navigation endpoints for profile
-@app.route("/profile")
-def profile():
-    user = {"name": "John Doe"}
-    return render_template("profile.html", user=user)
+app.register_blueprint(auth_bp)
 
 # navigation endpoints for notes
-@app.route("/notes")
+@app.route("/notes", methods=["GET"])
 def notes():
     return render_template("notes.html")
 
+# navigation endpoints for posting notes
+@app.route("/post-notes", methods=["POST"])
+def post_notes():
+    message = "Posting notes!"
+    return render_template("notes.html", message=message)
+
 # navigation endpoints for clock
-@app.route("/clock")
+@app.route("/clock", methods=["GET"])
 def clock():
     return render_template("clock.html")
 
 # navigation endpoints for whiteboard
-@app.route("/whiteboard")
+@app.route("/whiteboard", methods=["GET"])
 def whiteboard():
     return render_template("whiteboard.html")
 
+# navigation endpoints for world map
+
+@app.route("/world_map")
+def world_map():
+    return render_template("world_map.html")
+
 # navigation endpoints for projects
-@app.route("/projects")
+@app.route("/projects", methods=["GET"])
 def projects():
     return render_template("projects.html")
 
 # navigation endpoints for forum
-@app.route("/forum")
+@app.route("/forum", methods=["GET"])
 def forum():
     return render_template("forum.html")
 
