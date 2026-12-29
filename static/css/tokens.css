@@ -12,6 +12,7 @@
     --pop: #ff7aa8;
     --coin: #ffd166;
     --outline: #0e1033;
+    --cloud: #fff;
     /*dark theme bg image*/
     --bg-image: url("/static/Images/darkThemeBgNew.png");
     /*non-color variables*/
@@ -51,6 +52,7 @@
     --pop: #e84a7f;
     --coin: #e0a100;
     --outline: #1d1b3a; 
+    --cloud: #fff;
     /*light theme bg image*/
     --bg-image: url("/static/Images/lightThemeBg.png");
 
