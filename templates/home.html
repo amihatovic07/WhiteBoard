@@ -19,5 +19,31 @@
     <a href="https://discord.gg/bEuzD5w55" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Join the Discord <span aria-hidden="true">▶</span></a>
 </section>
 
+{% set projects = [
+    {'endpoint': 'whiteboard', 'icon': '⬜', 'title': 'Whiteboard', 'desc': 'A board for the members to draw out plans', 'by': 'Lyle', 'wip': false},
+    {'endpoint': 'clock', 'icon': '🕰️', 'title': 'Clock', 'desc': 'A dashboard of clocks for different timezones of members', 'by': 'Toni', 'wip': true},
+    {'endpoint': 'auth.profile', 'icon': '👤', 'title': 'Profile', 'desc': 'Profiles of all the members', 'by': 'Alex', 'wip': true},
+    {'endpoint': 'whiteboard', 'icon': '⬜', 'title': 'Whiteboard', 'desc': 'A board for the members to draw out plans', 'by': 'Lyle', 'wip': false},
+    {'endpoint': 'clock', 'icon': '🕰️', 'title': 'Clock', 'desc': 'A dashboard of clocks for different timezones of members', 'by': 'Toni', 'wip': true},
+    {'endpoint': 'auth.profile', 'icon': '👤', 'title': 'Profile', 'desc': 'Profiles of all the members', 'by': 'Alex', 'wip': true}
+] %}
+
+<section class="showcase" aria-labelledby="showcase-title">
+    <h2 id="showcase-title">What We've Built</h2>
+    <ul class="showcase_grid">
+        {% for project in projects %}
+        <li>
+            <a href="{{ url_for(project.endpoint) }}" class="card project {% if project.wip %} project--wip{% endif %}">
+                <span class="project_icon" aria-hidden="true">{{project.icon}}</span>
+                <h3 class="project_title">{{project.title}}</h3>
+                <p class="project_desc">{{project.desc}}</p>
+                <p class="project_credit">Built by {{project.by}}</p>
+                {% if project.wip %} <span class="badge">In progress</span> {% endif %}
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
 
 {% endblock %}
