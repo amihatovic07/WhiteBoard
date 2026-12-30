@@ -78,11 +78,11 @@ function updateStrokeWidth(value) {
     strokeWidthRange.value = strokeWidth;
     strokeWidthNumber.value = strokeWidth;
 }
-    // update via dragging the slider
+    // update stroke width via dragging the slider
 strokeWidthRange.addEventListener("input", (event) => {
     updateStrokeWidth(event.target.value);
 });
-    // update via inputting stroke number
+    // update stroke width via inputting stroke number
 strokeWidthNumber.addEventListener("input", (event) => {
     updateStrokeWidth(event.target.value);
 });
@@ -101,17 +101,35 @@ ctx.lineCap = "round";
 ctx.lineJoin = "round";
 
 // event listeners 
-canvas.addEventListener("mousedown", startDrawing);
-canvas.addEventListener("mouseup", stopDrawing);
-canvas.addEventListener("mousemove", draw);
+canvas.addEventListener("pointerdown", startDrawing);
+canvas.addEventListener("pointermove", draw);
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+
+
+// to get canvas position relative to its size on screen
+function getCanvasPos(event) {
+    //get realX position
+    const scaleX = canvas.width/canvas.clientWidth;
+    const realX = event.offsetX * scaleX;
+
+    //get realY position
+    const scaleY = canvas.height/canvas.clientHeight;
+    const realY = event.offsetY * scaleY;
+
+    return {x: realX, y: realY}
+
+}
 
 // resets the X and Y positions
 function startDrawing(event) {
-    const wb = canvas.getBoundingClientRect();
+    const pos = getCanvasPos(event);
 
     isDrawing = true;
-    posX = event.clientX - wb.left;
-    posY = event.clientY - wb.top;
+    posX = pos.x;
+    posY = pos.y;
+
+    canvas.setPointerCapture(event.pointerId);
 }
 
 function stopDrawing() {
@@ -121,21 +139,17 @@ function stopDrawing() {
 function draw(event) {
     ctx.lineWidth = strokeWidth;
     ctx.strokeStyle = strokeColor;
-    if (isDrawing) {       
-        const wb = canvas.getBoundingClientRect();
+    if (isDrawing) {   
+        const pos = getCanvasPos(event);  
 
         ctx.beginPath();
         
-        // console.log("1. X = ", posX, "Y = ", posY)
-        
         ctx.moveTo(posX, posY);
-        ctx.lineTo(event.clientX - wb.left, event.clientY - wb.top);
+        ctx.lineTo(pos.x, pos.y);
         ctx.stroke();
         
-        posX = event.clientX - wb.left;
-        posY = event.clientY - wb.top; 
-        
-        // console.log("2. X = ", posX, "Y = ", posY)
+        posX = pos.x;
+        posY = pos.y;  
     }
     
 }
