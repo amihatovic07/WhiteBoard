@@ -1,4 +1,7 @@
 {% extends "main.html" %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/whiteboard.css') }}">
+{% endblock styles %}
 {% block content %}
 
 <!-- This script block initializes the API endpoints 
@@ -8,6 +11,7 @@
 
      In the external JavaScript file, simply fetch the API.endPoint
 -->
+
 <script>
     const API = {
         createBoard: "{{ url_for('api.boards.create') }}",
@@ -16,40 +20,38 @@
     }
 </script>
 
-<h1 id="board-info">Board Info</h1>
-<div id="current-uuid"></div>
-<div id="board-uuid-list"></div>
-<button id="create-board-btn">Create New Board</button>
-<button id="save-board-btn">Save Board</button>
+<h1>Whiteboard</h1>
+<div class="wb-layout">
+    <section class="card wb-toolbar" aria-label="Board tools">
+        <div class="wb-actions">
+            <button id="create-board-btn" class="btn" type="button">New board</button>
+            <button id="save-board-btn" class="btn btn--primary" type="button">Save</button>
+        </div>
+        <form id="load-board-form" class="field">
+            <label for="uuid" class="label">Board ID</label>
+            <input id="uuid" name="uuid" type="text" class="input" autocomplete="off" placeholder="Enter board uuid...">
+            <button id="load-board-btn" class="btn" type="submit">Load</button>
+        </form>
+        <div class="field">
+            <label for="stroke-range" class="label">Stroke Width</label>
+            <div class="wb-stroke">
+                <input type="range" id="stroke-range" value="10" min="1" max="100">
+                <input type="number" id="stroke-number" class="input"  value="10" min="1" max="100" step="1" aria-label="Stroke width">
+            </div>
+        </div>
+        <div class="field">
+            <label for="color" class="label">Color</label>
+            <input type="color" id="color" class="color-picker">
+        </div>
+    </section>
 
-
-<form id="load-board-form">
-    <input id="uuid" name="uuid" type="text" autocomplete="off" placeholder="Enter board uuid...">
-    <input id="load-board-btn" type="submit" value="Load Board">
-</form>
-<br>
-<div class="strokeControls">
-    <div class="strokeWidthControls">
-        <label for="stroke-range">
-           <p> Stroke Width:</p>
-        </label>
-        <input type="range" id="stroke-range" value="10" min="1" max="100">
-        <input type="number" id="stroke-number" value="10" min="1" max="100" step="1">
+    <div class="wb-board">
+        <canvas id="whiteboard" class="wb-canvas"></canvas>
+        <div id="current-uuid"></div>
+        <div id="board-uuid-list"></div>
     </div>
-    <div class="strokeColorControls">
-        <label for="color">
-            <p>Stroke Color:</p>
-
-            </label>
-        <input type="color" id="color" class="color-picker">
-    </div>
+    
 </div>
-<br>
-
-
-
-
-<canvas id="whiteboard"></canvas>
 
 <script src="{{ url_for('static', filename='whiteboard.js') }}"></script>
 
