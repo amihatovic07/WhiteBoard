@@ -1,18 +1,23 @@
 {% extends "main.html" %}
+{% block styles %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">
+{% endblock styles %}
 {% block content %}
 
 
-        <h1>
-            About Us
-        </h1>
-
-
-        <p>Hey, Welcome to the Hub of L'Ordre des Idiots.</p>
-        <br>
-        <p>This is the first project of the community known as L'Ordre Des Idiots. <br>
-           This Interface is meant for personal and collaborative work of the members of the community only. <br>
-           If you wish to join the community please check out the<a class="discord" href="https://discord.gg/bEuzD5w55" target="_blank" title="L'Ordre's Discord Server"> discord server.</a>
-        </p>
+<section class="card hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="hero_title">
+        Welcome to L'Ordre's Hub<span class="hero_cursor" aria-hidden="true">▌</span>
+    </h1>
+    <p class="hero_tagline">
+        This is the first project of the community known as L'Ordre Des Idiots.
+    </p>
+    <p class="hero_text">
+        This interface is meant for personal and collaborative work of the members of the community only.
+        If you wish to join the community, click the link below.
+    </p>
+    <a href="https://discord.gg/bEuzD5w55" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Join the Discord <span aria-hidden="true">▶</span></a>
+</section>
 
 
 {% endblock %}

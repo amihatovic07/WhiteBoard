@@ -5,23 +5,7 @@ body {
   flex-direction: column;
 }
 
-main h1 {
-  color: var(--text);
-  border-bottom: 3px solid var(--primary);
-  width: fit-content;
-}
 
-main p {
-  color: var(--text);
-  font-size: 16px;
-}
-
-.discord {
-  text-decoration: none;
-  color: var(--primary);
-  font-style: italic;
-  font-weight: 800;
-}
 
 #whiteboard { 
   /* DO NOT SET WHITEBOARD HEIGHT AND WIDTH HERE 

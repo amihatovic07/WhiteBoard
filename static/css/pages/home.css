@@ -1,0 +1,33 @@
+.hero {
+    text-align: center;
+    padding: var(--space-7) var(--space-5);
+}
+
+.hero_title {
+    margin-top: 0;
+    width: fit-content;
+    border-bottom: 3px solid var(--primary);
+    margin-inline: auto;
+}
+
+.hero_cursor {
+    color: var(--primary);
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.hero_tagline {
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.hero_text {
+    color: var(--text-muted);
+    max-width: 60ch;
+    margin-inline: auto;
+}
