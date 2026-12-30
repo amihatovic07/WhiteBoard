@@ -17,10 +17,10 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
+    gap: clamp(var(--space-1), 2vw, var(--space-4));;
     max-width: 1200px;
     margin-inline: auto;
-    padding: var(--space-3) clamp(var(--space-4), 4vw, var(--space-7));
+    padding: var(--space-3) clamp(var(--space-1), 4vw, var(--space-7));
 }
 
 .brand {
@@ -29,7 +29,6 @@
     gap: var(--space-2);
     color: var(--text);
     text-decoration: none;
-    margin-right: auto;
 }
 
 .brand_logo {
@@ -147,7 +146,21 @@
     font-size: small;
 }
 
-@media (min-width: 900px) {
+.btn {
+    padding: var(--space-2) var(--space-3);
+}
+@media (min-width: 360px) {
+    .brand {
+    margin-right: auto;
+    }
+}
+@media (min-width: 416px) {
+    .btn {
+        padding: var(--space-3) var(--space-5);
+    }
+}
+
+@media (min-width: 1024px) {
     .nav-toggle {
         display: none;
     }
