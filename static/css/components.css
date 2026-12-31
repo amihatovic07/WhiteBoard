@@ -258,3 +258,10 @@ input[type="radio"] {
 .badge--pop {
     background: var(--pop);
 }
+
+.badge--code {
+    text-transform: none;
+    letter-spacing: normal;
+    font-family: monospace;
+    overflow-wrap: anywhere;
+}

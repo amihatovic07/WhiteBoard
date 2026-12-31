@@ -47,8 +47,14 @@
 
     <div class="wb-board">
         <canvas id="whiteboard" class="wb-canvas"></canvas>
-        <div id="current-uuid"></div>
-        <div id="board-uuid-list"></div>
+        <div class="wb-info">
+            <p>
+                Current board: 
+                <code id="current-uuid" class="badge badge--code"></code>
+            </p>
+            <button id="copy-id-btn" class="btn btn--ghost" type="button">Copy ID</button>
+            <ul id="board-uuid-list" class="wb-history"></ul>
+        </div>
     </div>
     
 </div>

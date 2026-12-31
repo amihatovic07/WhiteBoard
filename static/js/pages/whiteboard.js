@@ -24,10 +24,13 @@ createBoardBtn.addEventListener("click", async () => {
         
         boards.push(currentBoardId);
         updateBoardList();
-        console.log(boards)
+
+        showToast("New Board created ★", "success");
 
     } catch (error) {
         console.error("Error creating a new board:", error);
+        
+        showToast("Board not created: "+ error.message, "error");
     }
 
     if (board_created) {
@@ -53,8 +56,6 @@ async function createBoard() {
     const data = await response.json();
     currentBoardId = data.board_id;
     
-    
-    console.log("New board created with ID:", currentBoardId);
     return 0;
 }
 
@@ -154,25 +155,24 @@ function draw(event) {
     
 }
 
-
-
-console.log("width: ", canvas.width, " height: ", canvas.height);
-
 // Saving the Board 
 // A board must be created before it can be saved 
 const saveBoardBtn = document.getElementById("save-board-btn");
 saveBoardBtn.addEventListener("click", async () => {
     try {
         await saveBoard();
+
+        showToast("Board saved ★ ", "success");
     } catch (error) {
         console.error("Error saving board:", error);
+
+        showToast("Board not saved: "+ error.message, "error");
     }
 });
 
 async function saveBoard() {
     if (currentBoardId === null) {
         await createBoard();
-        console.log("new board inside save board. current board ID: ", currentBoardId);
 
         if (!boards.includes(currentBoardId)) {
             boards.push(currentBoardId);
@@ -181,10 +181,8 @@ async function saveBoard() {
         updateBoardList();
 
     }
-    console.log("Registered click on saveBoardBtn")
     
     const dataURL = canvas.toDataURL();
-    console.log(dataURL);
 
     const url = API.saveBoard.replace("PLACEHOLDER", currentBoardId);
 
@@ -199,7 +197,7 @@ async function saveBoard() {
 
         }) 
     });
-    console.log("submitted POST request to: ", url);
+
     if (!response.ok) {
         throw new Error("Failed to save board");
     }
@@ -213,10 +211,13 @@ const loadBoardInput = document.getElementById("uuid")
 loadBoardForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     try {
-        console.log("Loading board ID: ", loadBoardInput.value);
         await loadBoard(loadBoardInput.value);
+
+        showToast("Board loaded ★", "success");
     } catch (error) {
         console.error("Error loading board:", error);
+
+        showToast("Unable to load board: " + error.message, "error");
     }
 });
 
@@ -225,15 +226,13 @@ async function loadBoard(user_input) {
     var cleaned_input = user_input.trim();
     
     if (cleaned_input === "") {
-        document.getElementById("current-uuid").innerHTML = `<p style="color: red;">No board to load.</p>`
-        console.log("No board to load");
-        return;
+        loadBoardInput.setAttribute("aria-invalid", "true");
+        throw new Error("Enter a board ID first");
     }
 
     if (!boards.includes(cleaned_input)) {
-        document.getElementById("current-uuid").innerHTML = `<p style="color: red;">This board does not exist. Check your input and try again.</p>`
-        console.log("Error: Bad input");
-        return;
+        loadBoardInput.setAttribute("aria-invalid", "true");
+        throw new Error("Incorrect board ID");
     }
     
     const url = API.loadBoard.replace("PLACEHOLDER", cleaned_input);
@@ -241,7 +240,7 @@ async function loadBoard(user_input) {
     const response = await fetch(url, {
         method: "GET"
     });
-    console.log("submitted GET request to: ", url);
+
     if (!response.ok) {
         throw new Error("Failed to load board");
     }
@@ -249,7 +248,6 @@ async function loadBoard(user_input) {
     // save the json response data 
     const data = await response.json();
 
-    console.log("Entire response:", data);
     
     // save the previous board since we will clear it 
     // saveBoard(); 
@@ -258,8 +256,10 @@ async function loadBoard(user_input) {
     // this is safe since we already checked that the 
     // board is not null and the server handles enforcing
     // that the uuid actually exists 
+
+    loadBoardInput.setAttribute("aria-invalid", "false");
     currentBoardId = cleaned_input; 
-    console.log("Current board ID:", currentBoardId);
+
     displayCurrentUUID(currentBoardId);
 
     // prepare to have some new image data
@@ -293,29 +293,61 @@ function getDisplayUuidMessage(uuid) {
     return display_uuid; 
 }
 
+
+// copy functionality:
+const copyBtn = document.getElementById("copy-id-btn");
+
+async function copyText(text) {
+
+    if (currentBoardId == null) {
+        showToast("Nothing to copy yet", "error");
+
+        return;
+    }
+
+    if (!navigator.clipboard?.writeText) {
+        showToast("Clipboard API not available", "error");
+        return;
+    }
+
+    try{
+        await navigator.clipboard.writeText(text);
+        showToast("Board ID copied", "success");
+    }
+    catch (error) {
+        showToast("Couldn't copy: "+ error.message, "error");
+    }
+}
+
+copyBtn.addEventListener("click", async () => {
+    await copyText(currentBoardId);
+});
+
+
+
 // board-uuid-list is the HTML element of boards seen this session
 function updateBoardList() {
     
     let b_count = boards.length;
     let boardIDList = document.getElementById("board-uuid-list");
     
-    boardIDList.innerHTML = "";
+    boardIDList.replaceChildren();
 
     if (b_count < 1) {
-        boardIDList.innerHTML = `<p>No boards have been created yet.</p>`;
+        const item = document.createElement("li");
+        item.textContent = "No boards have been created yet";
+        boardIDList.append(item);   
     }
     else {
         // display all boards 
         for (let i=0; i < b_count; i++) {
-            boardIDList.innerHTML += `<p>board ${i+1} uuid: ${boards[i]}</p>`
-            
+            const item = document.createElement("li");
+            item.textContent = `board ${i+1} uuid: ${boards[i]}`;
+            boardIDList.append(item);    
         }
     }
 
     displayCurrentUUID(currentBoardId);
-    
-
-    console.log("board count = ", b_count);
 
 }
 
@@ -323,12 +355,9 @@ function displayCurrentUUID(uuid) {
     let currentBoardIdDisplay = document.getElementById("current-uuid");
 
     if (uuid != null) {
-        currentBoardIdDisplay.innerHTML = `<p>You are viewing board uuid: ${uuid}</p>`
+        currentBoardIdDisplay.textContent = `${uuid}`
     }
     else {
-        currentBoardIdDisplay.innerHTML =
-            `<p>This board does not have a UUID yet.</p>`;
+        currentBoardIdDisplay.textContent = "None yet";
     }
 }
-
-console.log(boards)

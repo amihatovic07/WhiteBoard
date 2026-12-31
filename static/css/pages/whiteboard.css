@@ -39,9 +39,25 @@
     touch-action: none;
 }
 
+.wb-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    align-items: center;
+}
+
+.wb-history {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
 @media (min-width: 600px) {
     .wb-layout {
-        grid-template-columns: 260px 1fr;
+        grid-template-columns: 300px 1fr;
         align-items: start;
     }
 
